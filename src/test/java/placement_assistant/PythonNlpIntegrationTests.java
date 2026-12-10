@@ -115,4 +115,20 @@ class PythonNlpIntegrationTests {
         assertThrows(IllegalArgumentException.class, () -> new PythonNlpProperties(
                 "https://external.example", Duration.ofSeconds(1), Duration.ofSeconds(3)));
     }
+
+    @Test
+    void acceptsRailwayPrivateNlpHostsAndRejectsExternalOrMalformedHosts() {
+        PythonNlpProperties properties = new PythonNlpProperties(
+                "http://nlp-service.railway.internal:8000", Duration.ofSeconds(1), Duration.ofSeconds(3));
+        assertEquals("http://nlp-service.railway.internal:8000", properties.baseUrl());
+
+        assertThrows(IllegalArgumentException.class, () -> new PythonNlpProperties(
+                "http://nlp-service.example.com:8000", Duration.ofSeconds(1), Duration.ofSeconds(3)));
+        assertThrows(IllegalArgumentException.class, () -> new PythonNlpProperties(
+                "http://railway.internal:8000", Duration.ofSeconds(1), Duration.ofSeconds(3)));
+        assertThrows(IllegalArgumentException.class, () -> new PythonNlpProperties(
+                "http://user@nlp-service.railway.internal:8000", Duration.ofSeconds(1), Duration.ofSeconds(3)));
+        assertThrows(IllegalArgumentException.class, () -> new PythonNlpProperties(
+                "http://nlp-service.railway.internal", Duration.ofSeconds(1), Duration.ofSeconds(3)));
+    }
 }
