@@ -1,0 +1,18 @@
+Fictional candidate: Rowan Vale
+
+1) EDUCATION —
+B.Sc. in Computer and Electronic Systems, Bright Harbor University (fictional)
+
+2. WORK EXPERIENCE:
+Test engineer at Lantern Circuit Works (fictional), building small web and embedded tools.
+
+3) PERSONAL PROJECTS
+A Java EE service and an embedded controller prototype.
+
+4. SKILLS AND TECHNOLOGIES:
+C / C++; C Sharp; Java, J2EE, Java EE; JavaScript, JS; Node JS; PostgreSQL / Postgres;
+SQL; Amazon Web Services; Google Cloud Platform (GCP); ARM Cortex; Verilog; Embedded C;
+embedded systems; IIC / I2C.
+
+5) LICENSES & CERTIFICATIONS
+Secure Systems Basics (fictional).

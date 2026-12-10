@@ -1,0 +1,18 @@
+Fictional candidate: Mira Solis
+
+# Education
+B.Tech in Computer Science, North Valley Institute (fictional)
+
+## Experience
+Junior software developer at Paper Kite Labs (fictional).
+Implemented services with Java, Spring Boot, PostgreSQL, and REST APIs.
+
+## Projects
+Campus hiring portal with a Python service and a React.js interface.
+
+### Technical Skills / Tools
+Python 3; JavaScript (JS), TypeScript (TS), NodeJS; SQL; AWS (Amazon Web Services);
+Docker, Kubernetes (K8s), Git, TensorFlow, machine learning (ML), NLP, scikit learn, CI/CD.
+
+## Certifications
+Cloud Foundations (fictional).

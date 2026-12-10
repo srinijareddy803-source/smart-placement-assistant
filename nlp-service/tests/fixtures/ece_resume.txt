@@ -1,0 +1,20 @@
+Fictional candidate: Nikhil Arora
+
+**EDUCATION:**
+B.E. Electronics and Communication, Cedar Point College (fictional)
+
+**WORK HISTORY**
+Embedded firmware trainee at Copper Finch Devices (fictional).
+Worked with microcontrollers and a real-time operating system.
+
+## SELECTED PROJECTS
+Designed a sensor board using an STM32 and verified its UART and SPI interfaces.
+
+## CORE COMPETENCIES
+C, C++, Embedded C, embedded systems, Verilog, SystemVerilog, VHDL, FPGA, ARM Cortex-M4,
+STM32, 8051, Arduino, UART, SPI, I2C (IIC), CAN bus, RTOS, FreeRTOS, VLSI, MATLAB,
+Simulink, digital signal processing (DSP), PCB design, KiCad, PLC, SCADA, Proteus,
+analog electronics, power electronics.
+
+## CERTIFICATES
+Digital Systems Workshop (fictional).

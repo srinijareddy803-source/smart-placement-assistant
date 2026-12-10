@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>Admin sign in | Smart Placement Assistant</title>
+  <style>
+    :root{font-family:Inter,"Segoe UI",Arial,sans-serif;color:#182239;background:#f4f6fb;font-synthesis:none;text-rendering:optimizeLegibility}
+    *{box-sizing:border-box}body{min-height:100vh;margin:0;display:grid;place-items:center;padding:24px;background:radial-gradient(ellipse at 18% 12%,#e8e4ff 0,transparent 34%),radial-gradient(ellipse at 85% 88%,#e3f1ff 0,transparent 30%),#f6f7fb}
+    .shell{width:min(100%,980px);min-height:560px;display:grid;grid-template-columns:1.05fr .95fr;overflow:hidden;border:1px solid #e7e9f1;border-radius:22px;background:#fff;box-shadow:0 24px 80px #26335416}
+    .intro{position:relative;display:flex;flex-direction:column;justify-content:space-between;padding:48px;background:linear-gradient(145deg,#211c49,#4939a6 62%,#755be9);color:white;overflow:hidden}
+    .intro:after,.intro:before{content:"";position:absolute;border:1px solid #ffffff22;border-radius:50%;width:430px;height:430px;right:-210px;top:135px}.intro:before{width:310px;height:310px;right:-150px;top:195px}
+    .brand{position:relative;z-index:1;display:flex;align-items:center;gap:12px;font-size:16px;font-weight:750;letter-spacing:-.3px}.brand-mark{width:39px;height:39px;display:grid;place-items:center;border-radius:12px;background:#ffffff20;border:1px solid #ffffff35;font-size:19px}.brand small{display:block;margin-top:4px;color:#d6d0ff;font-size:9px;font-weight:700;letter-spacing:1.6px}
+    .intro-copy{position:relative;z-index:1;max-width:360px;margin:45px 0}.eyebrow{font-size:10px;font-weight:700;letter-spacing:1.8px;color:#d2caff}.intro h1{font-size:35px;line-height:1.16;letter-spacing:-1.1px;margin:16px 0}.intro p{max-width:325px;color:#e0ddf7;font-size:14px;line-height:1.7;margin:0}.secure{position:relative;z-index:1;color:#e2def8;font-size:11px}.secure span{display:inline-block;width:7px;height:7px;border-radius:50%;background:#72e0ad;margin-right:8px}
+    .form-side{display:flex;align-items:center;justify-content:center;padding:52px 48px}.form-wrap{width:100%;max-width:340px}.form-wrap h2{font-size:25px;letter-spacing:-.6px;margin:0 0 8px}.sub{color:#7a8294;font-size:13px;line-height:1.55;margin:0 0 28px}.message{display:none;padding:11px 12px;margin:0 0 17px;border-radius:8px;font-size:12px;line-height:1.45}.message.show{display:block}.message.error{color:#9f3540;background:#fff0f0;border:1px solid #f3d2d5}.message.success{color:#236b4c;background:#eaf8f1;border:1px solid #ccebdc}
+    label{display:block;color:#394156;font-size:12px;font-weight:650;margin:0 0 7px}.field{margin-bottom:17px}.field input{width:100%;height:45px;border:1px solid #dfe3ec;border-radius:8px;padding:0 12px;color:#1c2437;font:13px inherit;outline:none;transition:border-color .15s,box-shadow .15s}.field input:focus{border-color:#735ee2;box-shadow:0 0 0 3px #745ee21c}.field input::placeholder{color:#a5aaba}.submit{width:100%;height:45px;margin-top:5px;border:0;border-radius:8px;background:#6048d8;color:white;font-size:13px;font-weight:700;cursor:pointer;box-shadow:0 5px 13px #6048d82b}.submit:hover{background:#5038c3}.hint{margin:21px 0 0;color:#9298a8;text-align:center;font-size:10px;line-height:1.5}
+    @media(max-width:700px){body{padding:12px}.shell{grid-template-columns:1fr;min-height:0;max-width:440px}.intro{padding:23px 26px 20px;min-height:145px}.intro-copy{display:none}.secure{margin-top:28px}.intro:after,.intro:before{width:220px;height:220px;top:-115px;right:-80px}.intro:before{width:170px;height:170px;top:-90px;right:-45px}.form-side{padding:36px 27px 31px}.form-wrap h2{font-size:23px}}
+  </style>
+</head>
+<body>
+  <main class="shell">
+    <section class="intro" aria-label="Admin portal introduction">
+      <div class="brand"><span class="brand-mark">P</span><span>Placewise<small>SMART PLACEMENT ASSISTANT</small></span></div>
+      <div class="intro-copy"><div class="eyebrow">ADMINISTRATOR PORTAL</div><h1>Help students find their next opportunity.</h1><p>Manage job listings and review placement activity from one secure workspace.</p></div>
+      <div class="secure"><span></span>Protected administrator sign in</div>
+    </section>
+    <section class="form-side">
+      <div class="form-wrap">
+        <h2>Welcome back</h2>
+        <p class="sub">Sign in with your administrator account to continue.</p>
+        <div id="login-error" class="message error" role="alert">The username or password is incorrect. Please try again.</div>
+        <div id="logout-success" class="message success" role="status">You have been signed out successfully.</div>
+        <form action="/login" method="post" id="login-form">
+          <div class="field"><label for="username">Username</label><input id="username" name="username" type="text" autocomplete="username" required autofocus placeholder="Enter your admin username"></div>
+          <div class="field"><label for="password">Password</label><input id="password" name="password" type="password" autocomplete="current-password" required placeholder="Enter your password"></div>
+          <input type="hidden" name="_csrf" id="csrf-token" value="">
+          <button class="submit" type="submit">Sign in to dashboard</button>
+        </form>
+        <p class="hint">Administrator access only. Your session is protected and expires when you sign out.</p>
+      </div>
+    </section>
+  </main>
+  <script>
+    const params = new URLSearchParams(window.location.search);
+    if (params.has("error")) document.getElementById("login-error").classList.add("show");
+    if (params.has("logout")) document.getElementById("logout-success").classList.add("show");
+    const csrfCookie = document.cookie.split(";").map((part) => part.trim()).find((part) => part.startsWith("XSRF-TOKEN="));
+    if (csrfCookie) document.getElementById("csrf-token").value = decodeURIComponent(csrfCookie.slice("XSRF-TOKEN=".length));
+  </script>
+</body>
+</html>

@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <meta name="theme-color" content="#f6f7fb">
+  <title>Student portal | Smart Placement Assistant</title>
+  <link rel="stylesheet" href="/student/student.css">
+  <script src="/student/student.js" defer></script>
+</head>
+<body>
+  <main class="page-shell">
+    <section class="story-panel" aria-label="Student portal introduction">
+      <a class="brand" href="/student/" aria-label="Placewise student portal home">
+        <span class="brand-mark" aria-hidden="true">P</span>
+        <span>Placewise<small>SMART PLACEMENT ASSISTANT</small></span>
+      </a>
+
+      <div class="story-copy">
+        <div class="eyebrow"><span class="eyebrow-line"></span> YOUR NEXT CHAPTER STARTS HERE</div>
+        <h1>Make your next move <span>count.</span></h1>
+        <p>A clearer path from your skills today to the opportunity you want tomorrow.</p>
+        <div class="story-points" aria-label="Student portal benefits">
+          <div><span class="point-icon" aria-hidden="true">↗</span><span><strong>Find your fit</strong><small>Explore opportunities that match your goals.</small></span></div>
+          <div><span class="point-icon point-icon-mint" aria-hidden="true">✳</span><span><strong>Grow with purpose</strong><small>Turn skill gaps into a plan you can follow.</small></span></div>
+        </div>
+      </div>
+
+      <div class="story-footer"><span class="footer-dot"></span> A thoughtful start to your career journey</div>
+      <div class="orbit orbit-one" aria-hidden="true"></div>
+      <div class="orbit orbit-two" aria-hidden="true"></div>
+      <div class="glow glow-one" aria-hidden="true"></div>
+      <div class="glow glow-two" aria-hidden="true"></div>
+    </section>
+
+    <section class="form-panel" aria-label="Student account">
+      <div class="form-wrap">
+        <div class="mobile-brand" aria-hidden="true"><span class="brand-mark">P</span><span>Placewise</span></div>
+
+        <div id="auth-view">
+          <div class="form-heading">
+            <div class="form-kicker">STUDENT PORTAL</div>
+            <h2 id="form-title">Welcome back</h2>
+            <p id="form-subtitle">Sign in to continue building your future.</p>
+          </div>
+
+          <div class="mode-switch" role="tablist" aria-label="Choose account action">
+            <button class="mode-tab active" id="login-tab" type="button" role="tab" aria-selected="true" aria-controls="auth-form" data-mode="login">Sign in</button>
+            <button class="mode-tab" id="register-tab" type="button" role="tab" aria-selected="false" aria-controls="auth-form" data-mode="register">Create account</button>
+          </div>
+
+          <div id="form-message" class="message" role="status" aria-live="polite" hidden></div>
+          <form id="auth-form" novalidate>
+            <div class="field" id="name-field" hidden>
+              <label for="full-name">Full name</label>
+              <input id="full-name" name="fullName" type="text" autocomplete="name" maxlength="100" placeholder="e.g. Aanya Sharma">
+            </div>
+
+            <div class="field">
+              <label for="email">Email address</label>
+              <input id="email" name="email" type="email" autocomplete="email" maxlength="100" required placeholder="you@example.com">
+            </div>
+
+            <div class="field">
+              <div class="label-row"><label for="password">Password</label><span class="field-note" id="password-note" hidden>At least 8 characters</span></div>
+              <div class="password-wrap">
+                <input id="password" name="password" type="password" autocomplete="current-password" required placeholder="Enter your password">
+                <button class="password-toggle" id="password-toggle" type="button" aria-label="Show password" aria-pressed="false">Show</button>
+              </div>
+            </div>
+
+            <div class="optional-fields" id="optional-fields" hidden>
+              <div class="field">
+                <label for="degree">Degree <span class="optional">Optional</span></label>
+                <input id="degree" name="degree" type="text" maxlength="100" autocomplete="off" placeholder="e.g. Computer Science">
+              </div>
+              <div class="field">
+                <label for="graduation-year">Graduation year <span class="optional">Optional</span></label>
+                <input id="graduation-year" name="graduationYear" type="number" min="1900" max="2200" inputmode="numeric" placeholder="e.g. 2027">
+              </div>
+            </div>
+
+            <button class="submit-button" id="submit-button" type="submit"><span id="submit-label">Sign in</span><span class="button-arrow" aria-hidden="true">→</span></button>
+          </form>
+
+          <p class="form-footnote"><span class="lock-icon" aria-hidden="true">⌑</span> Your account is protected with a secure session.</p>
+        </div>
+
+        <div id="signed-in-view" class="signed-in-view" hidden>
+          <div class="success-mark" aria-hidden="true">✓</div>
+          <div class="form-kicker">YOU'RE SIGNED IN</div>
+          <h2 id="welcome-name">Welcome</h2>
+          <p class="signed-in-copy">Your student session is active and ready.</p>
+          <div class="account-card"><span class="account-avatar" id="account-initials">S</span><span><strong id="account-email"></strong><small id="account-degree"></small></span><span class="account-status"><i></i> Secure session</span></div>
+          <a class="dashboard-link" href="/student/dashboard.html">Open your dashboard <span aria-hidden="true">→</span></a>
+          <button class="secondary-button" id="sign-out-button" type="button">Sign out</button>
+        </div>
+
+        <p class="legal-note">By continuing, you agree to use the student portal responsibly.</p>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

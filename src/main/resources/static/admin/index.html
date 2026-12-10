@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Placement Assistant | Admin</title>
+  <link rel="stylesheet" href="/admin/admin.css">
+  <script src="/admin/admin.js" defer></script>
+</head>
+<body>
+  <aside class="sidebar">
+    <a class="brand" href="/admin/index.html" aria-label="Placement Assistant admin home"><span class="brand-mark">P</span><span>Placewise<small>ADMIN CONSOLE</small></span></a>
+    <nav aria-label="Dashboard sections">
+      <a class="nav-link active" href="#overview" data-section="overview"><span>▦</span> Overview</a>
+      <a class="nav-link" href="#students" data-section="students"><span>♙</span> Students</a>
+      <a class="nav-link" href="#jobs" data-section="jobs"><span>▤</span> Job listings</a>
+      <a class="nav-link" href="#applications" data-section="applications"><span>↗</span> Applications</a>
+    </nav>
+    <div class="sidebar-foot"><span class="secure-dot"></span> Secure admin session</div>
+  </aside>
+
+  <main class="main-content">
+    <header class="topbar">
+      <div><div class="eyebrow">SMART PLACEMENT ASSISTANT</div><h1 id="page-title">Overview</h1></div>
+      <form action="/logout" method="post" id="logout-form"><button class="button button-light" type="submit">Sign out</button></form>
+    </header>
+
+    <section id="overview" class="section-view">
+      <div class="welcome-row"><div><h2>Dashboard overview</h2><p>Monitor student registrations, job listings, and application progress.</p></div><button class="button button-primary" data-go="jobs">Manage jobs <span>→</span></button></div>
+      <div class="stats-grid" id="stats-grid" aria-live="polite">
+        <article class="stat-card"><span class="stat-label">Registered students</span><strong id="stat-students">—</strong><span class="stat-icon violet">♙</span></article>
+        <article class="stat-card"><span class="stat-label">Total jobs</span><strong id="stat-jobs">—</strong><span class="stat-icon blue">▤</span></article>
+        <article class="stat-card"><span class="stat-label">IT jobs</span><strong id="stat-it">—</strong><span class="stat-icon cyan">⌘</span></article>
+        <article class="stat-card"><span class="stat-label">Core jobs</span><strong id="stat-core">—</strong><span class="stat-icon orange">⚙</span></article>
+        <article class="stat-card"><span class="stat-label">Applications</span><strong id="stat-applications">—</strong><span class="stat-icon green">↗</span></article>
+      </div>
+      <div class="panel status-panel"><div class="panel-heading"><div><h3>Applications by status</h3><p>Current distribution across all listed opportunities.</p></div></div><div id="status-stats" class="status-stats" aria-live="polite"></div></div>
+      <div class="panel privacy-note"><span class="note-icon">✓</span><div><strong>Student data is handled carefully</strong><p>This dashboard shows student profile fields and application summaries. Resume contents and passwords are never returned.</p></div></div>
+    </section>
+
+    <section id="students" class="section-view hidden">
+      <div class="section-intro"><div><h2>Students</h2><p>Registered student profiles. Select a row to view details.</p></div></div>
+      <div class="panel table-panel"><div class="table-wrap"><table><thead><tr><th>Student</th><th>Email</th><th>Degree</th><th>Graduation year</th><th></th></tr></thead><tbody id="students-body"></tbody></table></div><div id="students-empty" class="empty-state hidden">No students registered yet.</div></div>
+    </section>
+
+    <section id="jobs" class="section-view hidden">
+      <div class="section-intro"><div><h2>Job listings</h2><p>Create and maintain IT and Core opportunities.</p></div><button class="button button-primary" id="new-job-button">＋ Add job</button></div>
+      <div class="panel form-panel hidden" id="job-form-panel">
+        <div class="panel-heading"><div><h3 id="job-form-title">Add a job</h3><p>Fields marked with * are required.</p></div><button type="button" class="icon-button" id="cancel-job">×</button></div>
+        <form id="job-form" class="job-form">
+          <input type="hidden" id="job-id">
+          <label>Company name *<input id="company-name" maxlength="100" required></label>
+          <label>Job role *<input id="job-role" maxlength="100" required></label>
+          <label>Category *<select id="job-type" required><option value="">Select category</option><option>IT</option><option>Core</option></select></label>
+          <label>Location<input id="job-location" maxlength="100"></label>
+          <label>Minimum CGPA<input id="job-cgpa" type="number" min="0" max="9.99" step="0.01"></label>
+          <label>Application link<input id="job-link" type="url" maxlength="500"></label>
+          <label class="wide-field">Required skills<textarea id="job-skills" rows="2"></textarea></label>
+          <label class="wide-field">Description<textarea id="job-description" rows="3"></textarea></label>
+          <div class="wide-field form-actions"><button class="button button-primary" type="submit">Save listing</button><button class="button button-light" type="button" id="cancel-job-secondary">Cancel</button></div>
+        </form>
+      </div>
+      <div class="panel table-panel"><div class="table-wrap"><table><thead><tr><th>Company</th><th>Job role</th><th>Category</th><th>Location</th><th>Actions</th></tr></thead><tbody id="jobs-body"></tbody></table></div><div id="jobs-empty" class="empty-state hidden">No jobs found.</div></div>
+    </section>
+
+    <section id="applications" class="section-view hidden">
+      <div class="section-intro"><div><h2>Applications</h2><p>Review application activity across the platform.</p></div></div>
+      <form id="application-filters" class="filter-bar panel">
+        <label>Company<input id="filter-company" placeholder="Search company"></label>
+        <label>Job role<input id="filter-role" placeholder="Search role"></label>
+        <label>Status<select id="filter-status"><option value="">All statuses</option><option>Applied</option><option>Shortlisted</option><option>Interview</option><option>Selected</option><option>Rejected</option></select></label>
+        <button class="button button-primary" type="submit">Filter</button><button class="button button-light" type="reset" id="clear-filters">Clear</button>
+      </form>
+      <div class="panel table-panel"><div class="table-wrap"><table><thead><tr><th>Student</th><th>Company</th><th>Job role</th><th>Applied at</th><th>Status</th></tr></thead><tbody id="applications-body"></tbody></table></div><div id="applications-empty" class="empty-state hidden">No applications match these filters.</div></div>
+    </section>
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  </main>
+
+  <dialog id="student-dialog" class="student-dialog"><form method="dialog"><button class="icon-button dialog-close" aria-label="Close">×</button></form><div id="student-details"></div></dialog>
+</body>
+</html>

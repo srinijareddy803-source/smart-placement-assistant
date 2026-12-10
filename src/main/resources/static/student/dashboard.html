@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <meta name="theme-color" content="#f7f8fc">
+  <title>Student dashboard | Placewise</title>
+  <link rel="stylesheet" href="/student/dashboard.css">
+  <script src="/student/dashboard.js" defer></script>
+</head>
+<body>
+  <aside class="sidebar" id="sidebar">
+    <a class="brand" href="/student/dashboard.html" aria-label="Placewise dashboard">
+      <span class="brand-mark" aria-hidden="true">P</span><span>Placewise<small>STUDENT PORTAL</small></span>
+    </a>
+    <div class="nav-label">WORKSPACE</div>
+    <nav class="main-nav" aria-label="Student dashboard sections">
+      <button class="nav-item active" type="button" data-section="dashboard"><span class="nav-icon" aria-hidden="true">⌂</span>Dashboard</button>
+      <button class="nav-item" type="button" data-section="jobs"><span class="nav-icon" aria-hidden="true">▤</span>Jobs</button>
+      <button class="nav-item" type="button" data-section="resume"><span class="nav-icon" aria-hidden="true">▧</span>Resume</button>
+      <button class="nav-item" type="button" data-section="recommendations"><span class="nav-icon" aria-hidden="true">✧</span>Recommendations</button>
+      <button class="nav-item" type="button" data-section="skill-gap"><span class="nav-icon" aria-hidden="true">◌</span>Skill Gap</button>
+      <button class="nav-item" type="button" data-section="roadmap"><span class="nav-icon" aria-hidden="true">⇢</span>Learning Roadmap</button>
+      <button class="nav-item" type="button" data-section="applications"><span class="nav-icon" aria-hidden="true">▣</span>Applications</button>
+    </nav>
+    <div class="sidebar-bottom">
+      <div class="sidebar-tip"><span class="tip-icon" aria-hidden="true">✦</span><strong>Your next step</strong><p>Add a resume to get recommendations tailored to your skills.</p><button type="button" data-go="resume">Upload resume <span aria-hidden="true">→</span></button></div>
+      <div class="secure-note"><span></span> Private student session</div>
+    </div>
+  </aside>
+
+  <div class="workspace">
+    <header class="topbar">
+      <button class="mobile-menu" id="mobile-menu" type="button" aria-label="Open navigation" aria-expanded="false"><span></span><span></span><span></span></button>
+      <div class="crumb"><span>Student portal</span><i aria-hidden="true">/</i><strong id="breadcrumb-title">Dashboard</strong></div>
+      <div class="topbar-actions">
+        <span class="session-pill"><i></i> Session active</span>
+        <button class="profile-button" id="profile-button" type="button" aria-label="Sign out">
+          <span class="profile-avatar" id="top-avatar">S</span><span class="profile-copy"><strong id="top-name">Student</strong><small id="top-degree">Student account</small></span><span class="profile-chevron" aria-hidden="true">⌄</span>
+        </button>
+      </div>
+    </header>
+
+    <main class="page-content">
+      <section class="view-section active" id="section-dashboard" data-title="Dashboard">
+        <div class="welcome-banner">
+          <div class="welcome-copy"><div class="section-eyebrow">YOUR CAREER WORKSPACE</div><h1 id="welcome-title">Welcome back</h1><p>Make a little progress today. Your next opportunity is closer than you think.</p><button class="primary-button" type="button" data-go="jobs">Explore jobs <span aria-hidden="true">→</span></button></div>
+          <div class="welcome-art" aria-hidden="true"><div class="art-orbit orbit-a"></div><div class="art-orbit orbit-b"></div><div class="art-star">✦</div><div class="art-card"><span class="art-card-icon">↗</span><span><b>Keep moving</b><small>Your next step is yours to shape.</small></span></div><div class="art-spark spark-a">✧</div><div class="art-spark spark-b">✳</div></div>
+        </div>
+        <div class="section-heading"><div><div class="section-eyebrow">AT A GLANCE</div><h2>Your placement journey</h2></div><span class="updated-label">A workspace built around you</span></div>
+        <div class="metric-grid">
+          <article class="metric-card"><div class="metric-top"><span>Applications</span><span class="metric-icon purple">▣</span></div><strong id="metric-applications">—</strong><small>Opportunities you’ve applied to</small></article>
+          <article class="metric-card"><div class="metric-top"><span>Open opportunities</span><span class="metric-icon blue">↗</span></div><strong id="metric-jobs">—</strong><small>Roles available to explore</small></article>
+          <article class="metric-card"><div class="metric-top"><span>Resume status</span><span class="metric-icon green">▧</span></div><strong class="metric-status" id="metric-resume">—</strong><small id="metric-resume-note">Your profile’s starting point</small></article>
+          <article class="metric-card"><div class="metric-top"><span>Best match</span><span class="metric-icon gold">✧</span></div><strong id="metric-match">—</strong><small id="metric-match-note">Based on your resume skills</small></article>
+        </div>
+        <div class="dashboard-grid">
+          <article class="panel recent-panel"><div class="panel-heading"><div><h3>Recent applications</h3><p>Keep track of where you’re headed.</p></div><button class="text-button" type="button" data-go="applications">View all <span aria-hidden="true">→</span></button></div><div id="dashboard-applications" class="dashboard-list"><div class="loading-line"><span></span> Loading your applications…</div></div></article>
+          <article class="panel profile-panel"><div class="panel-heading"><div><h3>Your profile</h3><p>Your account details at a glance.</p></div><span class="profile-check" aria-label="Profile loaded">✓</span></div><div class="profile-details"><div><span>Full name</span><strong id="profile-full-name">—</strong></div><div><span>Email</span><strong id="profile-email">—</strong></div><div><span>Degree</span><strong id="profile-degree">—</strong></div><div><span>Graduation year</span><strong id="profile-year">—</strong></div></div></article>
+        </div>
+        <article class="panel quick-panel"><div class="panel-heading"><div><h3>Pick up where you left off</h3><p>Choose a next step that feels right for you.</p></div></div><div class="quick-actions"><button type="button" data-go="resume"><span class="quick-icon violet">▧</span><span><strong>Build your profile</strong><small>Upload and review your resume</small></span><b aria-hidden="true">→</b></button><button type="button" data-go="recommendations"><span class="quick-icon mint">✧</span><span><strong>See your matches</strong><small>Find roles that fit your skills</small></span><b aria-hidden="true">→</b></button><button type="button" data-go="roadmap"><span class="quick-icon blue">⇢</span><span><strong>Plan your growth</strong><small>Turn your goals into a roadmap</small></span><b aria-hidden="true">→</b></button></div></article>
+      </section>
+
+      <section class="view-section" id="section-jobs" data-title="Jobs">
+        <div class="page-heading"><div><div class="section-eyebrow">OPPORTUNITIES</div><h1>Explore jobs</h1><p>Find roles that fit what you’re looking for.</p></div><span class="count-chip" id="jobs-count">— roles</span></div>
+        <div class="filter-panel"><label class="search-field"><span aria-hidden="true">⌕</span><input id="job-search" type="search" placeholder="Search company or role" aria-label="Search company or role"></label><label class="select-field"><span class="sr-only">Job category</span><select id="job-type-filter"><option value="">All categories</option><option value="IT">IT</option><option value="Core">Core</option></select></label></div>
+        <div id="jobs-state" class="state-message" hidden></div><div id="jobs-list" class="job-grid"></div>
+      </section>
+
+      <section class="view-section" id="section-resume" data-title="Resume">
+        <div class="page-heading"><div><div class="section-eyebrow">YOUR EXPERIENCE</div><h1>Resume studio</h1><p>Upload a text-based PDF and see the strengths already on your page.</p></div></div>
+        <article class="panel upload-panel"><div class="upload-copy"><div class="upload-icon">▧</div><h2>Bring your experience into focus</h2><p>Your resume helps us surface relevant roles and meaningful next steps.</p><form id="resume-form"><label class="file-drop" for="resume-file"><span class="file-icon">↑</span><strong id="file-label">Choose a PDF to upload</strong><small>PDF only · up to 10 MB</small><input id="resume-file" name="file" type="file" accept="application/pdf,.pdf" required></label><button class="primary-button" type="submit" id="upload-button">Upload resume <span aria-hidden="true">→</span></button></form><div id="resume-upload-state" class="inline-state" hidden></div></div><div class="upload-aside"><div class="aside-illustration" aria-hidden="true"><div class="paper-sheet"><i></i><i></i><i></i><b></b><i></i></div><span class="paper-star">✦</span></div><strong>Good things start with a clear story.</strong><p>Use a PDF with selectable text so your skills and experience can be read.</p></div></article>
+        <div class="section-heading"><div><div class="section-eyebrow">SAVED FILES</div><h2>Your resumes</h2></div><span class="updated-label" id="resume-count">—</span></div>
+        <div id="resume-state" class="state-message" hidden></div><div id="resume-list" class="resume-list"></div><div id="resume-analysis-results" hidden></div>
+      </section>
+
+      <section class="view-section" id="section-recommendations" data-title="Recommendations">
+        <div class="page-heading"><div><div class="section-eyebrow">CURATED FOR YOU</div><h1>Recommended roles</h1><p>Explore opportunities based on skills found in your latest resume.</p></div><button class="secondary-action" id="refresh-recommendations" type="button">Refresh matches <span aria-hidden="true">↻</span></button></div>
+        <div class="panel recommendation-cgpa-panel"><label for="recommendation-cgpa">Your CGPA <span>(optional, 0.0–10.0)</span></label><div class="recommendation-cgpa-control"><input id="recommendation-cgpa" type="number" min="0" max="10" step="0.01" inputmode="decimal" placeholder="Enter CGPA to check minimum requirements"><small>Jobs with a minimum CGPA are shown only when you enter a CGPA that meets it.</small></div></div>
+        <div id="recommendation-state" class="state-message" hidden></div><div class="recommendation-columns"><div><div class="column-heading"><span class="category-dot it-dot"></span><h2>Technology</h2><span id="it-count" class="small-count">0</span></div><div id="it-recommendations" class="recommendation-list"></div></div><div><div class="column-heading"><span class="category-dot core-dot"></span><h2>Core roles</h2><span id="core-count" class="small-count">0</span></div><div id="core-recommendations" class="recommendation-list"></div></div></div>
+      </section>
+
+      <section class="view-section" id="section-skill-gap" data-title="Skill Gap">
+        <div class="page-heading"><div><div class="section-eyebrow">UNDERSTAND THE MATCH</div><h1>Skill gap analysis</h1><p>See the skills you already bring and what a role may ask you to build.</p></div></div>
+        <div class="panel analysis-controls"><label>Resume<select id="gap-resume-select"><option value="">Choose a resume</option></select></label><label>Opportunity<select id="gap-job-select"><option value="">Choose a job</option></select></label><button class="primary-button" id="analyze-gap-button" type="button">Analyze skills <span aria-hidden="true">→</span></button></div>
+        <div id="gap-state" class="state-message" hidden></div><div id="gap-results" hidden></div>
+      </section>
+
+      <section class="view-section" id="section-roadmap" data-title="Learning Roadmap">
+        <div class="page-heading"><div><div class="section-eyebrow">SMALL STEPS, REAL MOMENTUM</div><h1>Your learning roadmap</h1><p>Get a practical plan shaped around a role you’re interested in.</p></div></div>
+        <div class="panel analysis-controls"><label>Resume<select id="roadmap-resume-select"><option value="">Choose a resume</option></select></label><label>Opportunity<select id="roadmap-job-select"><option value="">Choose a job</option></select></label><button class="primary-button" id="create-roadmap-button" type="button">Create roadmap <span aria-hidden="true">→</span></button></div>
+        <div id="roadmap-state" class="state-message" hidden></div><div id="roadmap-results" hidden></div>
+      </section>
+
+      <section class="view-section" id="section-applications" data-title="Applications">
+        <div class="page-heading"><div><div class="section-eyebrow">YOUR MOMENTUM</div><h1>Application tracker</h1><p>Every application is progress. Keep an eye on what comes next.</p></div><label class="select-field status-filter"><span class="sr-only">Filter by status</span><select id="application-status-filter"><option value="">All statuses</option><option>Applied</option><option>Shortlisted</option><option>Interview</option><option>Selected</option><option>Rejected</option></select></label></div>
+        <div id="applications-state" class="state-message" hidden></div><div id="applications-list" class="panel table-panel"></div>
+      </section>
+    </main>
+    <footer class="page-footer"><span>Placewise <i>·</i> Your career journey, thoughtfully organized.</span><span class="footer-session"><i></i> Your session is private</span></footer>
+  </div>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
