@@ -136,7 +136,8 @@ async function handleSubmit(event) {
       if (degree) request.degree = degree;
       if (graduationYearValue) request.graduationYear = Number(graduationYearValue);
 
-      await postJson("/api/students/register", request);
+      const csrfToken = await refreshCsrfToken();
+      await postJson("/api/students/register", request, csrfToken);
       showMessage("Your account is ready. Signing you in…", "success");
     }
     await signIn(email, password);
